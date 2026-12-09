@@ -1,58 +1,49 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LASSI'S LITTLE UNIVERSE 🌷</title>
+<meta name="theme-color" content="#fff0f5">
+<title>THE ANGELINA EXPERIENCE — LASSI EDITION 🌷</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
 :root {
-  --ink: #51394d;
-  --rose: #c66b91;
+  --pink: #f4a9c5;
+  --deep: #a84f78;
+  --cream: #fff9f5;
+  --green: #819b78;
+  --text: #684b58;
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  margin: 0;
-  color: var(--ink);
+  min-height: 100vh;
   font-family: 'DM Sans', sans-serif;
-  background: linear-gradient(
-    135deg,
-    #fff0f4,
-    #f4eaff,
-    #e8f4ef
-  );
-  background-size: 250% 250%;
-  animation: sky 18s ease infinite;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 15%, #ffe1ec 0, transparent 30%),
+    radial-gradient(circle at 90% 80%, #e4f0df 0, transparent 35%),
+    linear-gradient(135deg, #fff8f2, #fff0f5, #f5f1ff);
   overflow-x: hidden;
 }
 
-@keyframes sky {
-  0%,100% { background-position: 0 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-/* FLOWER BACKGROUND */
+button { font: inherit; }
 
 #petals {
   position: fixed;
   inset: 0;
-  overflow: hidden;
   pointer-events: none;
+  overflow: hidden;
   z-index: 0;
 }
 
@@ -61,768 +52,700 @@ button {
   top: -50px;
   opacity: .75;
   animation: fall linear infinite;
-  filter: drop-shadow(0 2px 3px #d58da344);
+  user-select: none;
 }
 
 @keyframes fall {
   to {
-    transform: translate3d(var(--drift),110vh,0) rotate(540deg);
+    transform: translateY(110vh) rotate(500deg);
   }
 }
 
-.wrap {
+.page {
   position: relative;
   z-index: 1;
-  width: min(980px,92%);
-  margin: auto;
 }
 
-/* HERO */
+section {
+  width: min(900px, 92%);
+  margin: auto;
+  padding: 65px 0;
+}
 
 .hero {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  padding: 70px 18px;
-  position: relative;
-}
-
-.hero:before {
-  content: "";
-  position: absolute;
-  width: min(78vw,660px);
-  height: min(78vw,660px);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #fff9 0 36%,
-    #f8dce877 58%,
-    transparent 72%
-  );
-  z-index: -1;
-}
-
-.flower-crown {
-  font-size: clamp(2rem,6vw,3.6rem);
-  letter-spacing: .2em;
-  animation: sway 4s ease-in-out infinite;
-  display: block;
-}
-
-@keyframes sway {
-  50% { transform: rotate(3deg) translateY(-5px); }
+  padding: 50px 20px;
 }
 
 .eyebrow {
-  letter-spacing: .22em;
   text-transform: uppercase;
-  font-size: .72rem;
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: var(--deep);
   font-weight: 700;
-  color: #a76a8a;
 }
 
-h1,h2,h3 {
-  font-family: 'Playfair Display',serif;
-  font-weight: 600;
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
 }
 
-h1 {
-  font-size: clamp(3.4rem,12vw,7.5rem);
-  line-height: .94;
-  margin: 15px 0;
-  color: #9d557b;
-  text-shadow: 0 5px 0 #fff8;
+.hero h1 {
+  font-size: clamp(48px, 10vw, 92px);
+  line-height: 1.05;
+  color: #a64e77;
+  margin: 22px 0;
+}
+
+.hero h1 i {
+  color: #d98eae;
+  font-weight: 500;
 }
 
 .hero p {
-  max-width: 560px;
+  max-width: 520px;
   line-height: 1.8;
-  font-size: 1.05rem;
-  margin: 20px auto 28px;
+  font-size: 15px;
+  margin: 0 auto 25px;
+}
+
+.flower-decoration {
+  font-size: 38px;
+  margin-bottom: 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px) rotate(8deg); }
 }
 
 .btn {
-  border: 0;
-  border-radius: 999px;
-  padding: 14px 23px;
-  background: #a85e83;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 25px;
+  background: #b85f88;
   color: white;
   font-weight: 700;
-  box-shadow: 0 9px 22px #a85e8333;
-  transition: .2s;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 8px 22px #b85f8830;
 }
 
 .btn:hover {
   transform: translateY(-3px);
+  background: #9f4c73;
 }
 
 .btn.secondary {
-  background: #fff9;
-  color: #88516f;
-  border: 1px solid #e8bfd0;
+  background: #fff;
+  color: var(--deep);
+  border: 1px solid #f0c5d6;
   box-shadow: none;
 }
 
-.hint {
-  font-size: .8rem;
-  color: #9b7b8d;
-  margin-top: 13px;
-}
+.hidden { display: none !important; }
 
-/* SECTIONS */
-
-section {
-  padding: 75px 0;
-}
-
-.section-head {
+.section-heading {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
-.section-head h2 {
-  font-size: clamp(2.1rem,6vw,3.5rem);
-  margin: 8px 0;
+.section-heading h2 {
+  font-size: clamp(30px, 6vw, 45px);
+  color: var(--deep);
+  margin: 10px 0;
 }
 
-.section-head p {
+.section-heading p {
   line-height: 1.7;
-  max-width: 590px;
-  margin: auto;
-  color: #806879;
+  font-size: 14px;
 }
 
 .panel {
-  background: #ffffffa8;
-  border: 1px solid #fff;
-  border-radius: 28px;
-  padding: clamp(20px,4vw,36px);
-  box-shadow: 0 18px 55px #9c71901b;
+  background: #ffffffb8;
+  border: 1px solid #ffffff;
+  border-radius: 25px;
+  padding: 28px;
+  box-shadow: 0 15px 45px #a85d7820;
   backdrop-filter: blur(12px);
 }
 
-/* STORY CARDS */
+.garden-intro {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.garden-intro h2 {
+  font-size: 38px;
+  color: var(--deep);
+  margin-bottom: 12px;
+}
 
 .story-grid {
   display: grid;
-  grid-template-columns: repeat(2,1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 15px;
 }
 
-.story {
-  border: 1px solid #f1d6e2;
-  background: linear-gradient(145deg,#fffdfb,#fff0f6);
-  border-radius: 22px;
+.story-card {
+  background: #fffafc;
+  border: 1px solid #f5d9e5;
+  border-radius: 20px;
   padding: 22px;
   text-align: left;
-  color: var(--ink);
-  min-height: 155px;
-  transition: .2s;
+  cursor: pointer;
+  transition: .25s;
+  color: var(--text);
 }
 
-.story:hover {
-  transform: translateY(-4px) rotate(-.5deg);
+.story-card:hover {
+  transform: translateY(-5px);
+  background: #fff0f6;
 }
 
-.story .emoji {
-  font-size: 2rem;
+.story-card .emoji {
+  font-size: 30px;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-.story strong {
-  font-family: 'Playfair Display',serif;
-  font-size: 1.25rem;
+.story-card h3 {
+  font-size: 21px;
+  color: var(--deep);
+  margin-bottom: 7px;
+}
+
+.story-card p {
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .reveal {
-  display: none;
-  margin-top: 13px;
-  line-height: 1.65;
-  color: #806477;
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 18px;
+  background: #fdf0f5;
+  line-height: 1.8;
+  font-size: 14px;
+  text-align: center;
+  border: 1px dashed #e6a9c2;
 }
 
-.story.open .reveal {
-  display: block;
-}
-
-/* FLOWER NOTES */
-
-.flower-field {
+.flower-grid {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
 
-.flower-note {
-  background: #fff9f5;
-  border: 1px solid #f1d6e2;
-  border-radius: 22px;
-  min-height: 130px;
-  padding: 14px 8px;
-  color: var(--ink);
-  font-size: 2.2rem;
-  transition: .2s;
-}
-
-.flower-note:hover {
-  transform: scale(1.05) rotate(3deg);
-}
-
-.flower-note small {
-  display: block;
-  font-size: .75rem;
-  color: #99778b;
-  margin-top: 8px;
-}
-
-.message {
-  display: none;
-  margin-top: 20px;
-  text-align: center;
-  background: #fff5f8;
+.flower {
+  border: 0;
   border-radius: 20px;
-  padding: 22px;
-  line-height: 1.8;
+  padding: 20px 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: .25s;
+  color: var(--text);
 }
 
-.message.show {
+.flower:hover {
+  transform: scale(1.06) rotate(-2deg);
+  background: #fff0f6;
+}
+
+.flower span {
   display: block;
+  font-size: 35px;
+  margin-bottom: 8px;
 }
 
-/* LETTERS */
+.flower small {
+  font-size: 12px;
+  font-weight: 700;
+}
 
-.envelopes {
+.letters {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 
-.env {
-  background: transparent;
-  border: 0;
-  color: var(--ink);
-  padding: 10px;
-}
-
-.env .seal {
-  height: 110px;
-  border-radius: 18px;
-  background: linear-gradient(145deg,#f6d1df,#eadcf8);
-  display: grid;
-  place-items: center;
-  font-size: 2.8rem;
-  box-shadow: inset 0 0 0 1px #fff9;
-}
-
-.env strong {
-  display: block;
-  margin-top: 12px;
-  font-family: 'Playfair Display',serif;
-  font-size: 1.05rem;
-}
-
 .letter {
-  display: none;
-  margin-top: 22px;
-  background: #fffaf4;
-  border-radius: 18px;
-  padding: 25px;
-  line-height: 1.85;
-  border: 1px dashed #dba9bf;
-  white-space: pre-line;
+  background: #fff;
+  border: 1px solid #f2d6e2;
+  border-radius: 20px;
+  padding: 22px 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: .25s;
+  color: var(--text);
 }
 
-.letter.show {
+.letter:hover { transform: translateY(-5px); }
+
+.letter span {
   display: block;
+  font-size: 35px;
+  margin-bottom: 10px;
 }
 
-/* QUIZ */
+.letter strong {
+  color: var(--deep);
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+}
+
+.quiz-box { text-align: center; }
+
+.quiz-box h3 {
+  font-size: 25px;
+  color: var(--deep);
+  margin-bottom: 18px;
+}
 
 .quiz-options {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
-  margin: 20px 0;
+  gap: 10px;
 }
 
-.quiz-result {
-  font-family: 'Playfair Display',serif;
-  font-size: 1.35rem;
-  text-align: center;
-  min-height: 45px;
-  color: #9d557b;
+.quiz-options button {
+  border: 1px solid #edc4d5;
+  background: white;
+  color: var(--deep);
+  padding: 12px 17px;
+  border-radius: 30px;
+  cursor: pointer;
 }
 
-/* FINAL */
+.quiz-options button:hover {
+  background: #ffeaf2;
+}
 
 .final {
-  min-height: 70vh;
-  display: grid;
-  place-items: center;
   text-align: center;
-}
-
-.final .panel {
-  max-width: 700px;
+  padding: 90px 20px 110px;
 }
 
 .final h2 {
-  font-size: clamp(2.4rem,7vw,4.4rem);
-  color: #9d557b;
+  font-size: clamp(38px, 8vw, 65px);
+  color: var(--deep);
+  line-height: 1.2;
+  margin: 15px 0;
 }
 
-.sparkle {
+.final-message {
+  max-width: 610px;
+  margin: 20px auto;
+  font-size: 15px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.big-flower {
+  font-size: 75px;
   display: inline-block;
-  animation: twinkle 1.7s infinite alternate;
+  animation: bloom 2s ease-in-out infinite alternate;
 }
 
-@keyframes twinkle {
-  to {
-    transform: scale(1.3) rotate(18deg);
-    opacity: .55;
-  }
+@keyframes bloom {
+  from { transform: scale(.9) rotate(-8deg); }
+  to { transform: scale(1.12) rotate(8deg); }
 }
 
-.footer {
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #49303f99;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: min(480px, 100%);
+  background: #fff9f6;
+  border-radius: 25px;
+  padding: 35px 25px;
   text-align: center;
-  padding: 25px 10px 55px;
-  color: #987c8d;
-  font-size: .8rem;
+  box-shadow: 0 20px 70px #38202c55;
+  animation: pop .3s ease;
 }
 
-/* MOBILE */
+@keyframes pop {
+  from { transform: scale(.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
 
-@media(max-width:620px) {
-  .story-grid {
-    grid-template-columns: 1fr;
-  }
+.modal-card h2 {
+  color: var(--deep);
+  font-size: 30px;
+  margin-bottom: 15px;
+}
 
-  .flower-field {
-    grid-template-columns: repeat(2,1fr);
-  }
+.modal-card p {
+  line-height: 1.9;
+  font-size: 14px;
+  white-space: pre-line;
+  margin-bottom: 22px;
+}
 
-  .envelopes {
-    grid-template-columns: 1fr;
-  }
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+  color: #9c7587;
+}
 
-  .env .seal {
-    height: 82px;
-  }
-
-  .hero {
-    padding-top: 50px;
-  }
+@media (max-width: 600px) {
+  section { padding: 48px 0; }
+  .story-grid { grid-template-columns: 1fr; }
+  .flower-grid { grid-template-columns: repeat(2, 1fr); }
+  .letters { grid-template-columns: 1fr; }
+  .panel { padding: 20px; }
+  .hero p { font-size: 14px; }
 }
 </style>
 </head>
 
 <body>
-
 <div id="petals"></div>
 
-<!-- OPENING SCREEN -->
+<div class="page">
 
-<header class="hero wrap">
-  <div>
-    <span class="flower-crown">🌷 ✿ 🌸 ✿ 🌷</span>
+<!-- WELCOME SCREEN -->
+<header class="hero" id="welcome">
+  <div class="flower-decoration">🌷 🦋 🌸</div>
+  <div class="eyebrow">A little something made with love</div>
 
-    <div class="eyebrow">
-      A tiny place on the internet, made just for you
-    </div>
+  <h1>ANGELINA'S<br><i>little universe</i></h1>
 
-    <h1>LASSI'S<br><i>little universe</i></h1>
+  <p>
+    For the girl who went from being a complete stranger
+    to becoming my favourite chelli.
+    This little corner of the internet belongs to you. 💗
+  </p>
 
-    <p>
-      Somewhere between "who even are you?"
-      and "you're stuck with me now" ...
-      a whole new kind of sisterhood happened.
-    </p>
+  <button class="btn" onclick="enterGarden()">
+    Enter your birthday garden 🌼
+  </button>
 
-    <button class="btn" onclick="enterGarden()">
-      Enter your birthday garden ✧
-    </button>
-
-    <div class="hint">
-      A little curiosity is required. 💗
-    </div>
-  </div>
+  <p style="margin-top:18px;font-size:12px;color:#a77b90;">
+    Psst... this place is only for you.
+  </p>
 </header>
 
-<main id="garden" class="wrap" style="display:none">
-
-<!-- CHAPTER ONE -->
-
-<section>
-  <div class="section-head">
-    <div class="eyebrow">Chapter one · The plot twist</div>
-    <h2>How did we get here? 🌼</h2>
-    <p>Tap each little chapter. Our lore deserves its own museum.</p>
-  </div>
-
-  <div class="story-grid">
-
-    <button class="story" onclick="toggleStory(this)">
-      <span class="emoji">🫧</span>
-      <strong>Stranger era</strong>
-      <div class="reveal">
-        Two completely random people.
-        No clue the other existed.
-        Just parallel universes doing their thing.
-      </div>
-    </button>
-
-    <button class="story" onclick="toggleStory(this)">
-      <span class="emoji">📱</span>
-      <strong>The Instagram incident</strong>
-      <div class="reveal">
-        One tiny online interaction later
-        and suddenly the conversations had their own momentum.
-      </div>
-    </button>
-
-    <button class="story" onclick="toggleStory(this)">
-      <span class="emoji">🎀</span>
-      <strong>Sibling plot twist</strong>
-      <div class="reveal">
-        Not related by blood, but somehow promoted to sister.
-        The family tree did not see this coming.
-      </div>
-    </button>
-
-    <button class="story" onclick="toggleStory(this)">
-      <span class="emoji">🎂</span>
-      <strong>Birthday episode</strong>
-      <div class="reveal">
-        And now there's a whole website because
-        apparently a normal "happy birthday" was not enough.
-      </div>
-    </button>
-
-  </div>
-</section>
-
-<!-- CHAPTER TWO -->
+<!-- MAIN GARDEN -->
+<main id="garden" class="hidden">
 
 <section>
-  <div class="section-head">
-    <div class="eyebrow">Chapter two · Pick a bloom</div>
-    <h2>A garden of little reminders 🌸</h2>
-    <p>Choose a flower. Each one has a tiny message waiting for you.</p>
+  <div class="garden-intro">
+    <div class="eyebrow">Welcome to your own little world</div>
+    <h2>The LASSI Garden 🌷</h2>
+    <p>
+      Every flower here has a reason. Every little thing has a message.
+      And yes, you're the main character.
+    </p>
   </div>
 
   <div class="panel">
-
-    <div class="flower-field">
-
-      <button class="flower-note" onclick="showNote(0)">
-        🌷<small>pick me</small>
-      </button>
-
-      <button class="flower-note" onclick="showNote(1)">
-        🌼<small>no, me</small>
-      </button>
-
-      <button class="flower-note" onclick="showNote(2)">
-        🌸<small>over here</small>
-      </button>
-
-      <button class="flower-note" onclick="showNote(3)">
-        🪻<small>this one!</small>
-      </button>
-
+    <div class="section-heading">
+      <h2>Our little lore</h2>
+      <p>Four chapters. One very unexpected sibling plot twist.</p>
     </div>
 
-    <div id="flowerMessage" class="message"></div>
+    <div class="story-grid">
+      <button class="story-card" onclick="showStory(0)">
+        <span class="emoji">📱</span>
+        <h3>The Stranger Era</h3>
+        <p>Just two random people on Instagram.</p>
+      </button>
 
+      <button class="story-card" onclick="showStory(1)">
+        <span class="emoji">🦋</span>
+        <h3>The Plot Twist</h3>
+        <p>Somehow, conversations became a thing.</p>
+      </button>
+
+      <button class="story-card" onclick="showStory(2)">
+        <span class="emoji">🫶</span>
+        <h3>The Chelli Chapter</h3>
+        <p>And suddenly, I had someone to call my own chelli.</p>
+      </button>
+
+      <button class="story-card" onclick="showStory(3)">
+        <span class="emoji">🎂</span>
+        <h3>The Birthday Episode</h3>
+        <p>The most important character gets her own episode.</p>
+      </button>
+    </div>
+
+    <div id="storyReveal" class="reveal hidden" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- CHAPTER THREE -->
-
+<!-- FLOWER COMPLIMENTS -->
 <section>
-  <div class="section-head">
-    <div class="eyebrow">Chapter three · Classified affection</div>
-    <h2>Letters from the garden 💌</h2>
-    <p>Three envelopes. Three different kinds of LASSI appreciation.</p>
+  <div class="section-heading">
+    <div class="eyebrow">Pick a flower, Angelina</div>
+    <h2>A bouquet of reminders 🌸</h2>
+    <p>Each flower has a tiny reminder of how appreciated you are.</p>
   </div>
 
-  <div class="panel">
+  <div class="flower-grid">
+    <button class="flower" onclick="openMessage('You make ordinary conversations feel special. Never underestimate the happiness you bring into someone’s day. 💗')">
+      <span>🌷</span><small>Flower one</small>
+    </button>
 
-    <div class="envelopes">
+    <button class="flower" onclick="openMessage('You deserve the kind of happiness that stays, the kind of people who choose you, and the kind of days you never want to forget. 🌼')">
+      <span>🌼</span><small>Flower two</small>
+    </button>
 
-      <button class="env" onclick="openLetter(0)">
-        <div class="seal">💌</div>
-        <strong>Open when you need a smile</strong>
-      </button>
+    <button class="flower" onclick="openMessage('Your existence is appreciated more than you probably realise. Keep being your wonderfully chaotic self. 🦋')">
+      <span>🌸</span><small>Flower three</small>
+    </button>
 
-      <button class="env" onclick="openLetter(1)">
-        <div class="seal">🌷</div>
-        <strong>A tiny appreciation note</strong>
-      </button>
+    <button class="flower" onclick="openMessage('A little reminder from your unofficial sibling: you are loved, valued, and genuinely one of a kind. 💌')">
+      <span>🌻</span><small>Flower four</small>
+    </button>
+  </div>
 
-      <button class="env" onclick="openLetter(2)">
-        <div class="seal">✨</div>
-        <strong>One birthday wish</strong>
-      </button>
+  <div id="flowerReveal" class="reveal hidden" aria-live="polite"></div>
+</section>
 
-    </div>
+<!-- SECRET LETTERS -->
+<section>
+  <div class="section-heading">
+    <div class="eyebrow">Open only when you're ready</div>
+    <h2>Three little letters 💌</h2>
+    <p>Some things deserve their own envelope.</p>
+  </div>
 
-    <div id="letter" class="letter"></div>
+  <div class="letters">
+    <button class="letter" onclick="openLetter(0)">
+      <span>💌</span>
+      <strong>For your smile</strong>
+      <p style="font-size:12px;margin-top:8px;">A little reminder</p>
+    </button>
 
+    <button class="letter" onclick="openLetter(1)">
+      <span>🌷</span>
+      <strong>For my chelli</strong>
+      <p style="font-size:12px;margin-top:8px;">Something I mean</p>
+    </button>
+
+    <button class="letter" onclick="openLetter(2)">
+      <span>🎀</span>
+      <strong>For your birthday</strong>
+      <p style="font-size:12px;margin-top:8px;">A wish for you</p>
+    </button>
   </div>
 </section>
 
-<!-- CHAPTER FOUR -->
-
+<!-- QUIZ -->
 <section>
-  <div class="section-head">
-    <div class="eyebrow">Chapter four · Extremely serious research</div>
-    <h2>What kind of birthday legend are you?</h2>
-    <p>Choose your birthday energy. There are no wrong answers. Probably.</p>
-  </div>
-
-  <div class="panel" style="text-align:center">
+  <div class="panel quiz-box">
+    <div class="eyebrow">A very serious investigation</div>
+    <h3>Birthday girl, answer this.</h3>
+    <p style="font-size:14px;line-height:1.7;margin-bottom:20px;">
+      What is your official position in this little universe?
+    </p>
 
     <div class="quiz-options">
-
-      <button class="btn secondary" onclick="quiz('chaos')">
-        🌪️ Professional chaos
-      </button>
-
-      <button class="btn secondary" onclick="quiz('sunshine')">
-        ☀️ Human sunshine
-      </button>
-
-      <button class="btn secondary" onclick="quiz('mystery')">
-        🦋 Beautiful mystery
-      </button>
-
+      <button onclick="answerQuiz()">Just a random person</button>
+      <button onclick="answerQuiz()">Professional troublemaker</button>
+      <button onclick="answerQuiz()">The main character</button>
+      <button onclick="answerQuiz()">My favourite chelli</button>
     </div>
 
-    <div id="quizResult" class="quiz-result"></div>
-
+    <div id="quizResult" class="reveal hidden" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- FINAL SURPRISE -->
+<!-- FINAL REVEAL -->
+<section class="final" id="final">
+  <div class="eyebrow">The last page of your little universe</div>
+  <div class="big-flower">💐</div>
 
-<section class="final">
-  <div class="panel">
+  <h2>Happy Birthday,<br>Angelina. 💗</h2>
 
-    <div style="font-size:3rem">🌸 🦋 🌷</div>
+  <h3 style="font-size:27px;color:#c47b9c;">
+    My best chelli.
+  </h3>
 
-    <div class="eyebrow">
-      The final chapter · But not the last
-    </div>
+  <div class="final-message">
+    I know we met just last month, and before that, we were literally strangers.
 
-    <h2>Happy birthday, LASSI.</h2>
+    Funny how life works, right?
 
-    <p style="line-height:1.9">
-      We were strangers last month.
-      Now you're part of one of my favourite plot twists.
+    I never really had a chelli of my own, but life randomly decided to send me you.
 
-      I hope this year brings you the kind of happiness
-      that stays, people who show up for you,
-      dreams that surprise you, and a thousand reasons
-      to laugh until your cheeks hurt.
-    </p>
+    And somehow, in such a short time, you've become someone I genuinely adore.
 
-    <p style="
-      font-family:'Playfair Display',serif;
-      font-size:1.35rem;
-      color:#9d557b
-    ">
-      Stay rare. Stay ridiculous. Stay you. 💗
-    </p>
+    Maybe we aren't sisters by blood, but I'm genuinely glad our paths crossed.
 
-    <button class="btn" onclick="bloom()">
-      Make the whole garden bloom ✨
-    </button>
+    I hope this new year of your life brings you endless happiness, beautiful memories, good people, unexpected opportunities, and every little thing your heart wishes for.
 
-    <div id="bloomMsg" class="hint" style="font-size:1rem;margin-top:18px"></div>
+    Never stop being you. Keep smiling, keep being chaotic, and never forget how special you are.
 
+    Love you, LASSI. 🌷
+  </div>
+
+  <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:#a84f78;margin:25px 0;">
+    Your unofficial sibling, officially annoying you forever. 💌
+  </p>
+
+  <button class="btn" onclick="bloomGarden()">
+    Make the whole garden bloom 🌸
+  </button>
+
+  <div id="bloomMessage" class="reveal hidden" style="margin-top:25px;">
+    The world got a little brighter when you arrived, Angelina. 💗
+    <br><br>
+    Happy birthday, LASSI. Always stay amazing. 🌷
   </div>
 </section>
 
 </main>
 
-<footer class="footer">
-  Made with an unreasonable amount of flowers, for LASSI 🌷
+<footer>
+  Made with an unreasonable amount of love, just for LASSI. 🌷
+  <br>
+  From your unofficial sibling.
 </footer>
 
+</div>
+
+<!-- POPUP -->
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div style="font-size:42px;margin-bottom:12px;" id="modalEmoji">💗</div>
+    <h2 id="modalTitle">A little note</h2>
+    <p id="modalText"></p>
+    <button class="btn" onclick="closeModal()">Close with love 🌷</button>
+  </div>
+</div>
+
 <script>
+/* FLOWER PETALS */
+const petals = document.getElementById('petals');
+const petalIcons = ['🌸', '🌷', '✿', '❀', '💮'];
 
-/* FALLING FLOWERS */
-
-const petalBox = document.getElementById('petals');
-
-const petals = ['🌸','🌷','✿','❀','🌼','✨'];
-
-for(let i=0; i<24; i++){
-
-  let p = document.createElement('span');
-
-  p.className = 'petal';
-  p.textContent = petals[i % petals.length];
-
-  p.style.left = Math.random()*100 + '%';
-  p.style.animationDuration = (11 + Math.random()*14) + 's';
-  p.style.animationDelay = (-Math.random()*20) + 's';
-  p.style.fontSize = (13 + Math.random()*17) + 'px';
-
-  p.style.setProperty(
-    '--drift',
-    (Math.random()*180-90)+'px'
-  );
-
-  petalBox.appendChild(p);
+for (let i = 0; i < 25; i++) {
+  const petal = document.createElement('span');
+  petal.className = 'petal';
+  petal.textContent = petalIcons[Math.floor(Math.random() * petalIcons.length)];
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.fontSize = (12 + Math.random() * 17) + 'px';
+  petal.style.animationDuration = (9 + Math.random() * 13) + 's';
+  petal.style.animationDelay = (-Math.random() * 20) + 's';
+  petals.appendChild(petal);
 }
 
 /* ENTER GARDEN */
-
-function enterGarden(){
-
-  document.getElementById('garden').style.display = 'block';
-
-  document.getElementById('garden').scrollIntoView({
-    behavior:'smooth'
-  });
-
-  for(let i=0; i<12; i++){
-    burstFlower();
-  }
+function enterGarden() {
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('garden').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* STORY CARDS */
+/* STORY CHAPTERS */
+const stories = [
+  "It started with an Instagram interaction. Two people who had absolutely no idea that a random online connection would turn into something this wholesome. 🌷",
 
-function toggleStory(el){
-  el.classList.toggle('open');
+  "One conversation became another. Random jokes, little updates, and all those tiny moments that somehow made talking feel natural. 🦋",
+
+  "And then came the best plot twist. I never had a chelli of my own, and now I get to call you mine. Not by blood, but by the bond we chose. 🫶",
+
+  "Today, the main character gets her own birthday episode. No boring wishes here. Just a whole little universe made to celebrate YOU. 🎂"
+];
+
+function showStory(index) {
+  const box = document.getElementById('storyReveal');
+  box.textContent = stories[index];
+  box.classList.remove('hidden');
 }
 
 /* FLOWER MESSAGES */
-
-const notes = [
-
-  'You have officially made the internet feel a little less like the internet and a little more like a place where good people randomly appear. 🌷',
-
-  'You deserve soft mornings, loud laughs, kind people, and every little thing that makes your heart feel full. 🌼',
-
-  'The world is genuinely more interesting with your particular brand of chaos in it. Never underestimate that. 🌸',
-
-  'Reminder: you are appreciated, celebrated, and absolutely not allowed to forget how wonderful you are. 🪻'
-
-];
-
-function showNote(i){
-
-  let box = document.getElementById('flowerMessage');
-
-  box.textContent = notes[i];
-
-  box.classList.add('show');
+function openMessage(message) {
+  const box = document.getElementById('flowerReveal');
+  box.textContent = message;
+  box.classList.remove('hidden');
 }
 
-/* SECRET LETTERS */
-
+/* LETTERS */
 const letters = [
-
-`Dear LASSI,
-
-If today gets busy or overwhelming, come back here and remember that someone out there is very glad your path crossed theirs.
-
-You deserve a day full of little joys and big smiles.
-
-P.S. This is your official permission slip to be extra today. 💗`,
-
-`It is genuinely funny how someone can go from being a complete stranger to someone you are happy to have around.
-
-I am glad we crossed paths.
-
-Thank you for bringing your own colour, humour, and chaos into the story. 🌷`,
-
-`For this new year of your life:
-
-May you find courage for the things you want, patience for the things taking time, and people who make the ordinary days feel special.
-
-May you always feel loved, safe, and celebrated.
-
-Happy birthday, LASSI. ✨`
-
+  {
+    title: "For your smile 🌷",
+    emoji: "🌷",
+    text: "I hope you always have a reason to smile. And on the days when things feel a little difficult, I hope you remember that you're appreciated just as you are. You don't have to be perfect to be wonderful."
+  },
+  {
+    title: "For my chelli 💗",
+    emoji: "🫶",
+    text: "I genuinely didn't expect to find a person like you through a random Instagram connection. But I'm glad I did. Thank you for being you, LASSI. You may not be my sister by blood, but you have a special place in my life."
+  },
+  {
+    title: "Your birthday wish 🎂",
+    emoji: "🎀",
+    text: "May this year bring you new adventures, beautiful friendships, peaceful days, loud laughter, and dreams that slowly turn into reality. I hope life is extra kind to you. Happy birthday, Angelina!"
+  }
 ];
 
-function openLetter(i){
-
-  let el = document.getElementById('letter');
-
-  el.textContent = letters[i];
-
-  el.classList.add('show');
+function openLetter(index) {
+  const letter = letters[index];
+  document.getElementById('modalTitle').textContent = letter.title;
+  document.getElementById('modalEmoji').textContent = letter.emoji;
+  document.getElementById('modalText').textContent = letter.text;
+  document.getElementById('modal').classList.remove('hidden');
 }
 
-/* BIRTHDAY QUIZ */
-
-function quiz(type){
-
-  let results = {
-
-    chaos:
-    'Diagnosis: iconic chaos. Side effects include random laughs and unforgettable lore. 🌪️',
-
-    sunshine:
-    'Diagnosis: certified sunshine. Please continue making ordinary days brighter. ☀️',
-
-    mystery:
-    'Diagnosis: rare butterfly energy. A little unpredictable, impossible to replace. 🦋'
-
-  };
-
-  document.getElementById('quizResult').textContent = results[type];
+function closeModal() {
+  document.getElementById('modal').classList.add('hidden');
 }
 
-/* FLOWER BURST */
+document.getElementById('modal').addEventListener('click', function(event) {
+  if (event.target === this) closeModal();
+});
 
-function burstFlower(){
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') closeModal();
+});
 
-  let p = document.createElement('span');
-
-  p.className = 'petal';
-
-  p.textContent = petals[
-    Math.floor(Math.random()*petals.length)
-  ];
-
-  p.style.left = (15+Math.random()*70)+'%';
-  p.style.top = (35+Math.random()*30)+'%';
-  p.style.animationDuration = '4s';
-  p.style.fontSize = '28px';
-
-  p.style.setProperty(
-    '--drift',
-    (Math.random()*260-130)+'px'
-  );
-
-  petalBox.appendChild(p);
-
-  setTimeout(()=>p.remove(),4200);
+/* QUIZ */
+function answerQuiz() {
+  const result = document.getElementById('quizResult');
+  result.textContent =
+    "WRONG. The correct answer is: THE MAIN CHARACTER AND MY FAVOURITE CHELLI. No appeals accepted. 😭💗";
+  result.classList.remove('hidden');
 }
 
 /* FINAL BLOOM */
+function bloomGarden() {
+  const message = document.getElementById('bloomMessage');
+  message.classList.remove('hidden');
 
-function bloom(){
+  for (let i = 0; i < 35; i++) {
+    const flower = document.createElement('span');
+    flower.textContent = petalIcons[Math.floor(Math.random() * petalIcons.length)];
+    flower.style.position = 'fixed';
+    flower.style.left = Math.random() * 100 + 'vw';
+    flower.style.top = '-30px';
+    flower.style.fontSize = (18 + Math.random() * 20) + 'px';
+    flower.style.zIndex = '20';
+    flower.style.pointerEvents = 'none';
+    flower.style.animation = 'fall ' + (3 + Math.random() * 4) + 's linear forwards';
+    document.body.appendChild(flower);
 
-  for(let i=0; i<45; i++){
-
-    setTimeout(burstFlower,i*45);
-
+    setTimeout(() => flower.remove(), 7500);
   }
-
-  document.getElementById('bloomMsg').textContent =
-    'The whole garden is celebrating you, LASSI. 🌸💗';
 }
-
 </script>
 
 </body>
